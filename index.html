@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Саргалдак атанын урпактарынын жолугушуу кечеси</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="overlay"></div>
+
+        <div class="hero-content">
+
+            <h1 class="title">
+                Саргалдак атанын урпактарынын жолугушуу кечеси
+            </h1>
+
+            <button onclick="startEvent()">
+                Ачуу
+            </button>
+
+        </div>
+
+        <audio id="music" src="komuz.mp3"></audio>
+
+    </section>
+
+
+    <!-- FAMILY TREE -->
+
+    <section class="section reveal">
+
+        <h2>🌳 Үй-бүлө дарагы</h2>
+
+        <div class="tree-container">
+            <img src="images/family-tree.jpg"
+                 alt="Family Tree">
+        </div>
+
+    </section>
+
+    <!-- FILM GALLERY -->
+
+    <section class="section reveal">
+
+        <h2>📸 Өткөн иш-чаралар</h2>
+
+        <div class="film-wrapper">
+
+            <div class="film-track">
+
+                <div class="film-frame"><img src="images/photo1.jpeg"></div>
+                <div class="film-frame"><img src="images/photo2.jpg"></div>
+                <div class="film-frame"><img src="images/photo3.jpeg"></div>
+                <div class="film-frame"><img src="images/photo4.jpeg"></div>
+                <div class="film-frame"><img src="images/photo5.jpeg"></div>
+                <div class="film-frame"><img src="images/photo6.jpeg"></div>
+
+                <!-- дубль для бесконечной анимации -->
+
+                <div class="film-frame"><img src="images/photo1.jpeg"></div>
+                <div class="film-frame"><img src="images/photo2.jpg"></div>
+                <div class="film-frame"><img src="images/photo3.jpeg"></div>
+                <div class="film-frame"><img src="images/photo4.jpeg"></div>
+                <div class="film-frame"><img src="images/photo5.jpeg"></div>
+                <div class="film-frame"><img src="images/photo6.jpeg"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="section reveal">
+
+        <h2>📜 Чакыруу</h2>
+
+        <div class="invitation-card">
+
+            <img src="images/prigl.png"
+                 alt="Приглашение">
+
+        </div>
+
+    </section>
+
+
+    <!-- TIMER -->
+
+    <section class="section reveal">
+
+        <h2>⏳ Иш-чарага чейин</h2>
+
+        <div class="flip-countdown">
+
+            <div class="flip-unit">
+                <div class="flip-card">
+                    <span id="days">000</span>
+                </div>
+                <p>КҮН</p>
+            </div>
+
+            <div class="flip-unit">
+                <div class="flip-card">
+                    <span id="hours">00</span>
+                </div>
+                <p>СААТ</p>
+            </div>
+
+            <div class="flip-unit">
+                <div class="flip-card">
+                    <span id="minutes">00</span>
+                </div>
+                <p>МҮНӨТ</p>
+            </div>
+
+            <div class="flip-unit">
+                <div class="flip-card">
+                    <span id="seconds">00</span>
+                </div>
+                <p>СЕКУНДА</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <footer>
+        Биз сизди күтөбүз 🇰🇬
+    </footer>
+
+
+    <!-- LIGHTBOX -->
+
+    <div id="lightbox">
+        <img id="lightbox-img">
+    </div>
+
+
+    <script>
+
+        function startEvent() {
+
+            document
+                .getElementById("music")
+                .play();
+
+            gsap.timeline()
+
+                .to(".title", {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1.2
+                })
+
+                .to(".subtitle", {
+                    opacity: 1,
+                    duration: .8
+                });
+
+        }
+
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.utils
+            .toArray(".reveal")
+            .forEach(section => {
+
+                gsap.from(section, {
+
+                    opacity: 0,
+                    y: 80,
+
+                    duration: 1,
+
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 85%"
+                    }
+
+                });
+
+            });
+
+
+        const eventDate =
+            new Date("2026-08-07T11:00:00").getTime();
+
+
+        function updateFlip(id, value) {
+
+            const el =
+                document.getElementById(id);
+
+            const formatted =
+                String(value).padStart(2, "0");
+
+            if (el.textContent !== formatted) {
+
+                el.textContent = formatted;
+
+                el.parentElement
+                    .classList
+                    .add("flip-animation");
+
+                setTimeout(() => {
+
+                    el.parentElement
+                        .classList
+                        .remove("flip-animation");
+
+                }, 600);
+            }
+        }
+
+
+        setInterval(() => {
+
+            const now =
+                new Date().getTime();
+
+            const diff =
+                eventDate - now;
+
+            const days =
+                Math.floor(diff / 86400000);
+
+            const hours =
+                Math.floor(
+                    (diff % 86400000)
+                    / 3600000
+                );
+
+            const minutes =
+                Math.floor(
+                    (diff % 3600000)
+                    / 60000
+                );
+
+            const seconds =
+                Math.floor(
+                    (diff % 60000)
+                    / 1000
+                );
+
+            updateFlip(
+                "days",
+                days
+            );
+
+            updateFlip(
+                "hours",
+                hours
+            );
+
+            updateFlip(
+                "minutes",
+                minutes
+            );
+
+            updateFlip(
+                "seconds",
+                seconds
+            );
+
+        }, 1000);
+
+
+        const lightbox =
+            document.getElementById("lightbox");
+
+        const lightboxImg =
+            document.getElementById("lightbox-img");
+
+        document
+            .querySelectorAll(".film-frame img")
+            .forEach(img => {
+
+                img.addEventListener("click", () => {
+
+                    lightbox.style.display = "flex";
+                    lightboxImg.src = img.src;
+
+                });
+
+            });
+
+        lightbox.onclick = () => {
+
+            lightbox.style.display = "none";
+
+        };
+
+        function updateValue(id, value) {
+
+            const el =
+                document.getElementById(id);
+
+            if (el.textContent != value) {
+
+                el.textContent = value;
+
+                el.classList.add("animate");
+
+                setTimeout(() => {
+
+                    el.classList.remove("animate");
+
+                }, 300);
+
+            }
+
+        }
+    </script>
+
+
+
+</body>
+</html>
